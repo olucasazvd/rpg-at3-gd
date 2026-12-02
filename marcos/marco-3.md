@@ -35,14 +35,17 @@ Todas as ilhas podem ser conectadas diretamente. Os pesos das dez arestas são:
 
 ## 3. Estruturas e estados iniciais
 
-Os vetores seguem a ordem `[A, B, C, D, E]`.
+Os vetores das ilhas seguem a ordem `[A, B, C, D, E]`.
 
 | Estrutura | Significado | Estado inicial |
 | --- | --- | --- |
 | `edgeTo` | Melhor aresta conhecida para conectar cada ilha à árvore | `[null, null, null, null, null]` |
 | `distTo` | Peso dessa aresta, sem acumular caminhos | `[∞, ∞, ∞, ∞, ∞]` |
 | `marked` | Ilhas já incluídas na árvore | `[false, false, false, false, false]` |
-| `pq` | Fila de prioridade dos candidatos | Vazia |
+| `pq` (`IndexMinPQ`) | Fila de prioridade dos candidatos | Vazia |
+| `pq[]` (interno da fila) | Índice da ilha em cada posição do heap | Nenhuma posição ocupada |
+| `qp[]` (interno da fila) | Posição de cada ilha no heap | Todas com `-1` |
+| `keys[]` (interno da fila) | Prioridade de cada ilha na fila | Todas `null` |
 
 ## 4. Rastreamento manual
 
